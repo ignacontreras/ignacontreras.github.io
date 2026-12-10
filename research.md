@@ -1,5 +1,6 @@
 ---
-layout: research
+layout: redirect
+section: research
 title: Research
 slug: /research
 
@@ -44,7 +45,9 @@ theses:
     image: /assets/img/research/thesis-2024.png
     authors: "<strong>I. Contreras-Zúñiga</strong>"
     venue: "Master's thesis, Pontificia Universidad Católica de Chile, 2024"
-    links: []
+    links:
+      - label: Thesis
+        url: https://repositorio.uc.cl/handle/11534/106546
 ---
 
  I am interested in the intersection of convex optimization and analysis with applications to inverse problems in biomedical imaging. Other topics include computational harmonic analysis, foundations of data science, compressed sensing, quantum information theory.

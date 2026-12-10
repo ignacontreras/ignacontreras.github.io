@@ -1,10 +1,16 @@
 {% assign cv_url = "/data/CV_Ignacio_Contreras_.pdf" | absolute_url %}
 <header class="topbar" id="topbar">
-  <a class="signature" href="{{ "/" | absolute_url }}" aria-label="{{ site.title }}, home">Ignacio Contreras Zúñiga</a>
+  <a class="signature" href="{{ "/" | relative_url }}#home" aria-label="{{ site.title }}, home">Ignacio Contreras Zúñiga</a>
 
-  <button class="menu-btn" id="menu-open" type="button" aria-expanded="false" aria-controls="menu-overlay">
-    <span class="burger" aria-hidden="true"></span><span>Menu</span>
-  </button>
+  <nav class="topnav" aria-label="Main">
+    {% for item in site.header.pages %}
+      {% assign anchor = item.name | downcase %}
+      {% assign target = site.pages | where: "section", anchor | first %}
+      {% unless target.visible == false %}
+      <a class="topbar-link" href="{{ "/" | relative_url }}#{{ anchor }}" data-section="{{ anchor }}">{{ item.name }}</a>
+      {% endunless %}
+    {% endfor %}
+  </nav>
 
   <div class="topbar-end">
     <a class="topbar-link" href="{{ cv_url }}">CV</a>
@@ -13,31 +19,3 @@
     </button>
   </div>
 </header>
-
-<div class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
-  <div class="topbar topbar--menu">
-    <a class="signature" href="{{ "/" | absolute_url }}" tabindex="-1">Ignacio Contreras Zúñiga</a>
-    <button class="menu-btn" id="menu-close" type="button"><span class="dash" aria-hidden="true"></span><span>Close</span></button>
-    <div class="topbar-end"></div>
-  </div>
-
-  <nav class="menu-nav" aria-label="Main">
-    <ul class="menu-words">
-      {% for item in site.header.pages %}
-        {% if item.slug and item.slug != "" and item.slug != nil %}
-          {% assign item_link = item.slug %}
-        {% else %}
-          {% assign item_link = "/" | append: item.name | downcase %}
-        {% endif %}
-        <li class="mw mw-{{ forloop.index }}">
-          <a href="{{ item_link | absolute_url }}" data-menu-link><sup>{{ forloop.index | prepend: "0" }}</sup>{{ item.name }}</a>
-        </li>
-      {% endfor %}
-    </ul>
-  </nav>
-
-  <div class="menu-foot">
-    <div class="menu-caption"><span>{{ site.title }}</span><span>{{ "now" | date: "%Y" }}</span></div>
-    <p class="menu-copy">&copy; {{ "now" | date: "%Y" }} {{ site.title }}</p>
-  </div>
-</div>

@@ -1,0 +1,22 @@
+{% assign research = site.pages | where: "section", "research" | first %}
+<section class="section" id="research">
+  <header class="section-head">
+    <h2 class="section-title">{{ research.title }}</h2>
+    <div class="section-intro">{{ research.content | markdownify }}</div>
+  </header>
+
+  {% if research.preprints and research.preprints.size > 0 %}
+  <h3 class="group-title">Preprints</h3>
+  <div class="papers">{% for item in research.preprints %}{% include publication-item.html item=item %}{% endfor %}</div>
+  {% endif %}
+
+  {% if research.conferences and research.conferences.size > 0 %}
+  <h3 class="group-title">Conferences</h3>
+  <div class="papers">{% for item in research.conferences %}{% include publication-item.html item=item %}{% endfor %}</div>
+  {% endif %}
+
+  {% if research.theses and research.theses.size > 0 %}
+  <h3 class="group-title">Thesis</h3>
+  <div class="papers">{% for item in research.theses %}{% include publication-item.html item=item %}{% endfor %}</div>
+  {% endif %}
+</section>

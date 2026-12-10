@@ -7,7 +7,6 @@
 /* Image paths live in Sass variables (older Sass cannot hold url() inside custom properties). */
 $img-mist: "{{ site.baseurl }}/assets/img/atelier/atelier-mist.jpg";
 $img-water: "{{ site.baseurl }}/assets/img/atelier/atelier-water.jpg";
-$img-drift: "{{ site.baseurl }}/assets/img/atelier/atelier-drift.jpg";
 
 :root {
   --font-display: "Lora", Georgia, "Times New Roman", serif;
@@ -31,7 +30,6 @@ $img-drift: "{{ site.baseurl }}/assets/img/atelier/atelier-drift.jpg";
   --bar-solid: rgba(12, 18, 28, 0.9);
   --veil-top: rgba(16, 24, 42, 0.5);
   --veil-bottom: rgba(14, 21, 38, 0.68);
-  --menu-veil: rgba(8, 13, 22, 0.7);
   --ghost: rgba(255, 255, 255, 0.06);
   --grain-blend: overlay;
   --grain-opacity: 0.16;
@@ -51,7 +49,6 @@ $img-drift: "{{ site.baseurl }}/assets/img/atelier/atelier-drift.jpg";
   --bar-solid: rgba(246, 243, 250, 0.92);
   --veil-top: rgba(247, 245, 251, 0.5);
   --veil-bottom: rgba(247, 245, 251, 0.74);
-  --menu-veil: rgba(244, 241, 249, 0.76);
   --ghost: rgba(27, 35, 49, 0.06);
   --grain-blend: multiply;
   --grain-opacity: 0.12;

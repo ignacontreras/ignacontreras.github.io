@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>{{ site.title }} | {{ page.title }}</title>
+    {% capture target %}{{ "/" | relative_url }}#{{ page.section }}{% endcapture %}
+    <meta http-equiv="refresh" content="0; url={{ target }}"/>
+    <link rel="canonical" href="{{ "/" | absolute_url }}"/>
+    <script>location.replace("{{ target }}");</script>
+  </head>
+  <body>
+    <p><a href="{{ target }}">Continue to {{ page.title }}</a></p>
+  </body>
+</html>

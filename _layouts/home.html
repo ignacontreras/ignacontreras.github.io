@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<section class="stage">
+<section class="stage" id="home">
   <div class="stage-left">
     {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
     <h1 class="display">{{ site.title }}</h1>
@@ -37,3 +37,7 @@ layout: default
     {% endif %}
   </aside>
 </section>
+
+{% include section-research.html %}
+{% include section-teaching.html %}
+{% include section-blog.html %}

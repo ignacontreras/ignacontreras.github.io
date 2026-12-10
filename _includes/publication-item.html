@@ -1,16 +1,15 @@
-<article class="fragment">
-  <div class="fragment-media{% if include.item.zoom %} is-zoom{% endif %}">
+<article class="paper">
+  <div class="paper-media">
     <img src="{{ include.item.image | absolute_url }}" alt="{{ include.item.title }}" loading="lazy" />
   </div>
-  <h3 class="fragment-title">{{ include.item.title }}</h3>
-  <p class="fragment-authors">{{ include.item.authors }}</p>
-  <p class="fragment-venue">{{ include.item.venue }}</p>
-  <div class="fragment-foot">
-    <span class="fragment-year">{{ include.item.venue | slice: -4, 4 }}</span>
-    {% if include.item.links %}
-    <span class="fragment-links">
-      {% for link in include.item.links %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endfor %}
-    </span>
+  <div class="paper-body">
+    <h4 class="paper-title">{{ include.item.title }}</h4>
+    <p class="paper-authors">{{ include.item.authors }}</p>
+    <p class="paper-venue">{{ include.item.venue }}</p>
+    {% if include.item.links and include.item.links.size > 0 %}
+    <p class="paper-links">
+      {% for link in include.item.links %}<a class="btn-{{ link.label | slugify }}" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endfor %}
+    </p>
     {% endif %}
   </div>
 </article>

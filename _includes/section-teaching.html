@@ -1,0 +1,7 @@
+{% assign teaching = site.pages | where: "section", "teaching" | first %}
+<section class="section" id="teaching">
+  <header class="section-head">
+    <h2 class="section-title">{{ teaching.title }}</h2>
+  </header>
+  <div class="teaching">{{ teaching.content | markdownify }}</div>
+</section>

@@ -1,5 +1,8 @@
 ---
-layout: blog
+layout: redirect
+section: blog
+# The blog is hidden for now. Change to true to show it again.
+visible: false
 title: Blog
 slug: /blog
 ---

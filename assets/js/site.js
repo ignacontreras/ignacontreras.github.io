@@ -17,48 +17,6 @@
 })();
 
 /**
- * Menu overlay: open/close, Escape to close, focus handling, scroll lock.
- * Visiting any page with #menu in the URL opens it.
- */
-(function () {
-  var overlay = document.getElementById("menu-overlay");
-  var openBtn = document.getElementById("menu-open");
-  var closeBtn = document.getElementById("menu-close");
-  if (!overlay || !openBtn || !closeBtn) return;
-
-  function setOpen(open) {
-    overlay.classList.toggle("is-open", open);
-    overlay.setAttribute("aria-hidden", open ? "false" : "true");
-    openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    document.documentElement.classList.toggle("menu-lock", open);
-    if (open) {
-      closeBtn.focus();
-    } else {
-      openBtn.focus();
-    }
-  }
-
-  openBtn.addEventListener("click", function () {
-    setOpen(true);
-  });
-  closeBtn.addEventListener("click", function () {
-    setOpen(false);
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && overlay.classList.contains("is-open")) {
-      setOpen(false);
-    }
-  });
-  overlay.querySelectorAll("[data-menu-link]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      overlay.classList.remove("is-open");
-      document.documentElement.classList.remove("menu-lock");
-    });
-  });
-  if (location.hash === "#menu") setOpen(true);
-})();
-
-/**
  * Top bar gains a solid backing once the page scrolls.
  */
 (function () {
@@ -69,4 +27,38 @@
   }
   update();
   window.addEventListener("scroll", update, { passive: true });
+})();
+
+/**
+ * Highlight the top bar link of the section currently on screen.
+ */
+(function () {
+  var bar = document.getElementById("topbar");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".topnav [data-section]"));
+  var sections = links
+    .map(function (link) {
+      return document.getElementById(link.getAttribute("data-section"));
+    })
+    .filter(Boolean);
+  if (!bar || !sections.length) return;
+
+  function update() {
+    var line = bar.offsetHeight + window.innerHeight * 0.25;
+    var current = sections[0].id;
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= line) current = section.id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      current = sections[sections.length - 1].id;
+    }
+    links.forEach(function (link) {
+      var active = link.getAttribute("data-section") === current;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 })();

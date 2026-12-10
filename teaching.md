@@ -1,10 +1,11 @@
 ---
-layout: teaching
+layout: redirect
+section: teaching
 title: Teaching
 slug: /teaching
 ---
 
-I have been <b>teaching assistant </b>  for undergraduate and graduate courses from the Engineering, Mathematics and Physics faculty at <a href= "https://www.uc.cl/en">PUC <a/>
+I have been <b>teaching assistant </b>  for undergraduate and graduate courses from the Engineering, Mathematics and Physics faculty at <a href= "https://www.uc.cl/en">PUC</a>
 <ol>
   <li>
     <b>Introduction to Microlocal Analysis and Inverse Problem</b> (graduate), Instructor: Benjamín Palacios, 2nd Semester 2023
